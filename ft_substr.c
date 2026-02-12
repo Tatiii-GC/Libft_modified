@@ -6,7 +6,7 @@
 /*   By: tgalan-c <tgalan-c@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/14 19:06:43 by tgalan-c          #+#    #+#             */
-/*   Updated: 2025/11/21 22:23:39 by tgalan-c         ###   ########.fr       */
+/*   Updated: 2026/02/12 22:07:56 by tgalan-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,14 @@
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*sub;
+	size_t	i;
 
 	if (start >= (unsigned int)ft_strlen(s))
 	{
 		sub = (char *)ft_calloc(1, sizeof(char));
 		if (!sub)
 			return (NULL);
+		sub[0] = '\0';
 		return (sub);
 	}
 	if (len + start > (unsigned int)ft_strlen(s))
@@ -28,7 +30,13 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub = (char *)malloc((len + 1) * sizeof(char));
 	if (!sub)
 		return (NULL);
-	ft_strlcpy(sub, (char *)&s[start], len + 1);
+	i = 0;
+	while (i < len)
+	{
+		sub[i] = s[start + i];
+		i++;
+	}
+	sub[i] = '\0';
 	return (sub);
 }
 
